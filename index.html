@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGC 视频效果分析与评估 · 个人研究项目</title>
+<meta name="description" content="AIGC 视频效果分析与评估：两则商业案例（《丑狐》国风短剧 /《伊丽莎白》历史穿越 POV）的评测复盘，从发现问题、对标正例，到把审美维度转成工程维度，最后沉淀为可复用的生成流程。10 页 16:9。">
+<meta property="og:title" content="AIGC 视频效果分析与评估">
+<meta property="og:description" content="从发现问题、对标正例，到把审美维度转成工程维度，最后沉淀为可复用的生成流程。10 页 16:9。">
+<meta property="og:image" content="assets/slide-01.jpg">
+<meta property="og:type" content="article">
+<style>
+  :root{
+    --paper:#F7F4EE; --paper2:#F1ECE3; --ink:#1A1B1E; --body:#4E4A44;
+    --muted:#8A8478; --line:#DCD5C7; --gold:#A87C42;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--body);
+    font-family:var(--sans);font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* ---------- header ---------- */
+  header{padding:88px 0 44px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:13px;letter-spacing:.22em;color:var(--gold);
+    text-transform:uppercase;margin:0 0 26px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:700;color:var(--ink);
+    font-size:clamp(34px,5.2vw,60px);line-height:1.22;letter-spacing:.02em;
+    margin:0 0 22px;
+  }
+  .lead{
+    font-family:var(--serif);color:var(--body);
+    font-size:clamp(16px,1.6vw,19px);line-height:1.9;max-width:46em;margin:0 0 30px;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 34px;
+    font-size:14px;color:var(--muted);
+  }
+  .meta span::before{content:"";display:inline-block;width:5px;height:5px;
+    background:var(--gold);border-radius:50%;margin-right:9px;vertical-align:2px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-block;padding:12px 26px;font-size:15px;border-radius:2px;
+    border:1px solid var(--ink);color:var(--ink);transition:.2s;
+  }
+  .btn:hover{text-decoration:none;background:var(--ink);color:var(--paper)}
+  .btn--solid{background:var(--ink);color:var(--paper)}
+  .btn--solid:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  /* ---------- contents ---------- */
+  .contents{padding:52px 0 8px}
+  .h2{
+    font-family:var(--serif);color:var(--ink);font-size:22px;margin:0 0 26px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  ol.toc{
+    list-style:none;margin:0 0 12px;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px 40px;
+  }
+  ol.toc li{
+    display:flex;gap:16px;padding:10px 0;border-bottom:1px solid rgba(220,213,199,.7);
+    font-size:15.5px;
+  }
+  ol.toc .n{color:var(--gold);font-variant-numeric:tabular-nums;flex:0 0 2.2em;letter-spacing:.06em}
+  ol.toc .t{color:var(--ink)}
+  ol.toc .s{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap;padding-left:12px}
+
+  /* ---------- slides ---------- */
+  .deck{padding:46px 0 10px}
+  figure{margin:0 0 34px}
+  figure img{
+    display:block;width:100%;height:auto;background:var(--paper2);
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(26,27,30,.06);
+  }
+  figcaption{
+    margin-top:12px;font-size:13.5px;color:var(--muted);
+    display:flex;gap:14px;align-items:baseline;
+  }
+  figcaption b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+  figcaption .cap{color:var(--body)}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:56px;padding:44px 0 72px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted);
+  }
+  footer p{margin:0 0 10px}
+  .end-note{font-family:var(--serif);color:var(--body);font-size:15px;margin-bottom:22px}
+
+  @media (max-width:640px){
+    header{padding:56px 0 34px}
+    .wrap{padding:0 18px}
+    .contents{padding:40px 0 4px}
+    figure{margin-bottom:22px}
+  }
+  @media print{
+    .actions,footer .btn{display:none}
+    body{background:#fff}
+    figure{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">个人研究项目 · AIGC Video Evaluation</p>
+    <h1>AIGC 视频效果分析与评估</h1>
+    <p class="lead">
+      两则商业案例（《丑狐》国风短剧、《伊丽莎白》历史穿越 POV）的效果评测复盘。
+      路径是：先拆解 AI 短剧的常见问题，再找正例对标，把"好看不好看"的审美判断
+      拆成可观测、可复现的工程维度，最后落成一条可复用的生成与验收流程。
+    </p>
+    <div class="meta">
+      <span>10 页 · 16:9</span>
+      <span>两则商业案例</span>
+      <span>评估体系 + 落地流程</span>
+      <span>2026.11</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn--solid" href="assets/AIGC-video-effect-review.pdf" target="_blank" rel="noopener">打开 PDF 原文</a>
+      <a class="btn" href="#slides">逐页浏览</a>
+    </div>
+  </div>
+</header>
+
+<section class="contents">
+  <div class="wrap">
+    <h2 class="h2">目录</h2>
+    <ol class="toc">
+      <li><span class="n">01</span><span class="t">AI 短剧常见问题（一）：光影、场景、材质与角色</span><span class="s">发现问题</span></li>
+      <li><span class="n">02</span><span class="t">AI 短剧常见问题（二）：细节表现与影视语言</span><span class="s">发现问题</span></li>
+      <li><span class="n">03</span><span class="t">《丑狐》国风短剧</span><span class="s">正例一</span></li>
+      <li><span class="n">04</span><span class="t">《丑狐》：志怪氛围塑造</span><span class="s">正例一</span></li>
+      <li><span class="n">05</span><span class="t">《丑狐》：角色与服化道设计</span><span class="s">正例一</span></li>
+      <li><span class="n">06</span><span class="t">《伊丽莎白一世》</span><span class="s">正例二</span></li>
+      <li><span class="n">07</span><span class="t">《伊丽莎白一世》：POV 沉浸感塑造</span><span class="s">正例二</span></li>
+      <li><span class="n">08</span><span class="t">对标总结：两种内容形态的视觉能力要求</span><span class="s">总结</span></li>
+      <li><span class="n">09</span><span class="t">AIGC 视频效果评估体系</span><span class="s">转工程语言</span></li>
+      <li><span class="n">10</span><span class="t">从评估标准到生成流程优化</span><span class="s">落地流程</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="deck" id="slides">
+  <div class="wrap">
+    <h2 class="h2">逐页浏览</h2>
+
+    <figure>
+      <img src="assets/slide-01.jpg" alt="第 1 页：AI 短剧常见问题（一）光影、场景、材质与角色" loading="lazy" width="1600" height="900">
+      <figcaption><b>01</b><span class="cap">AI 短剧常见问题（一）：光影、场景、材质与角色</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-02.jpg" alt="第 2 页：AI 短剧常见问题（二）细节表现与影视语言" loading="lazy" width="1600" height="900">
+      <figcaption><b>02</b><span class="cap">AI 短剧常见问题（二）：细节表现与影视语言</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-03.jpg" alt="第 3 页：《丑狐》国风短剧" loading="lazy" width="1600" height="900">
+      <figcaption><b>03</b><span class="cap">《丑狐》国风短剧</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-04.jpg" alt="第 4 页：《丑狐》志怪氛围塑造" loading="lazy" width="1600" height="900">
+      <figcaption><b>04</b><span class="cap">《丑狐》：志怪氛围塑造</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-05.jpg" alt="第 5 页：《丑狐》角色与服化道设计" loading="lazy" width="1600" height="900">
+      <figcaption><b>05</b><span class="cap">《丑狐》：角色与服化道设计</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-06.jpg" alt="第 6 页：《伊丽莎白一世》" loading="lazy" width="1600" height="900">
+      <figcaption><b>06</b><span class="cap">《伊丽莎白一世》</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-07.jpg" alt="第 7 页：《伊丽莎白一世》POV 沉浸感塑造" loading="lazy" width="1600" height="900">
+      <figcaption><b>07</b><span class="cap">《伊丽莎白一世》：POV 沉浸感塑造</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-08.jpg" alt="第 8 页：对标总结" loading="lazy" width="1600" height="900">
+      <figcaption><b>08</b><span class="cap">对标总结：两种内容形态的视觉能力要求</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-09.jpg" alt="第 9 页：AIGC 视频效果评估体系" loading="lazy" width="1600" height="900">
+      <figcaption><b>09</b><span class="cap">AIGC 视频效果评估体系</span></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/slide-10.jpg" alt="第 10 页：从评估标准到生成流程优化" loading="lazy" width="1600" height="900">
+      <figcaption><b>10</b><span class="cap">从评估标准到生成流程优化</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="end-note">完整 10 页、含配图与指标表，见 PDF 原文。</p>
+    <p>
+      <a class="btn" href="assets/AIGC-video-effect-review.pdf" target="_blank" rel="noopener">打开 PDF 原文</a>
+    </p>
+    <p style="margin-top:26px">AIGC 视频效果分析与评估 · 个人研究项目 · 2026.11</p>
+  </div>
+</footer>
+
+</body>
+</html>
